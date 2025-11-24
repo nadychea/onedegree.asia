@@ -28,23 +28,42 @@
   h4,
   h5,
   h6 {
-    .max-w-content-wide {
-      @apply max-w-7xl mx-auto px-6;
-    }
+    font-family: var(--font-serif);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-black text-white text-lg font-semibold transition-all hover:bg-gray-900;
   }
 
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4 border-2 border-black text-black text-lg font-semibold transition-all hover:bg-black hover:text-white;
   }
 
-  .animate-fade-in {
-    animation: fadeIn 0.8s ease-out forwards;
+  .max-w-content {
+    @apply max-w-4xl mx-auto px-6;
   }
+
+  .max-w-content-wide {
+    @apply max-w-7xl mx-auto px-6;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
