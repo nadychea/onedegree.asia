@@ -1,36 +1,16 @@
 @import "tailwindcss";
 
-/* Import Inter font from Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --color-bg: #ffffff;
+  --color-text: #0f172a;
+  --color-accent: #000000;
+}
 
 @layer base {
-  :root {
-    /* Minimalist Color Palette */
-    --color-bg: #ffffff;
-    --color-text: #0a0a0a;
-    --color-text-secondary: #6b7280;
-    --color-text-muted: #9ca3af;
-    --color-border: #e5e7eb;
-    --color-border-light: #f3f4f6;
-    --color-accent: #0a0a0a;
-    --color-accent-hover: #374151;
-
-    /* Typography */
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-
-    /* Spacing */
-    --spacing-section: 6rem;
-    --spacing-content: 3rem;
-    --max-width: 48rem;
-    /* 768px */
-    --max-width-wide: 64rem;
-    /* 1024px */
-  }
-
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
@@ -48,197 +28,23 @@
   h4,
   h5,
   h6 {
-    font-weight: 600;
-    line-height: 1.3;
+    .max-w-content-wide {
+      @apply max-w-7xl mx-auto px-6;
+    }
   }
 
-  a {
-    color: inherit;
-    text-decoration: none;
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
-  button {
-    font-family: inherit;
-  }
-}
-
-@layer utilities {
   .animate-fade-in {
-    animation: fadeIn 0.5s ease-in-out;
+    animation: fadeIn 0.8s ease-out forwards;
   }
-
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  .max-w-content {
-    max-width: var(--max-width);
-  }
-
-  .max-w-content-wide {
-    max-width: var(--max-width-wide);
-  }
-
-  /* Line clamp utility */
-  .line-clamp-3 {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  /* BIG typo animations */
-  .animate-slide-up {
-    animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-
-  .animate-slide-in-left {
-    animation: slideInLeft 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-
-  .animate-fade-in-delay {
-    animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
-    opacity: 0;
-  }
-}
-
-@layer components {
-
-  /* Clean button styles */
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.75rem 1.5rem;
-    background-color: var(--color-accent);
-    color: white;
-    font-size: 0.875rem;
-    font-weight: 500;
-    border: none;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .btn-primary:hover {
-    background-color: var(--color-accent-hover);
-  }
-
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.75rem 1.5rem;
-    background-color: transparent;
-    color: var(--color-text);
-    font-size: 0.875rem;
-    font-weight: 500;
-    border: 1px solid var(--color-border);
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .btn-secondary:hover {
-    border-color: var(--color-text);
-  }
-
-  /* Clean link styles */
-  .link-underline {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    text-decoration-thickness: 1px;
-  }
-
-  .link-underline:hover {
-    text-decoration-color: var(--color-text-secondary);
-  }
-
-  /* Section dividers */
-  .section-divider {
-    border-top: 1px solid var(--color-border);
-  }
-
-  /* BIG typo specific styles */
-  .big-text-shadow {
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-  }
-
-  .hover-lift {
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .hover-lift:hover {
-    transform: translateY(-2px);
-  }
-
-  /* Border animations for rithy.org style */
-  .border-animate {
-    position: relative;
-    border: 2px solid transparent;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .border-animate::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background-color: #f59e0b;
-    transform: scaleX(0);
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    transform-origin: left;
-  }
-
-  .border-animate:hover::before {
-    transform: scaleX(1);
-  }
-
-  /* Amber accent hover effects */
-  .text-amber-hover {
-    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .text-amber-hover:hover {
-    color: #f59e0b;
-  }
-
-  /* Cursor pointer for interactive elements */
-  .cursor-pointer {
-    cursor: pointer;
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}

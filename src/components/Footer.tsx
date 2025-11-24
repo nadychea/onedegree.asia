@@ -1,11 +1,7 @@
 import React from 'react';
-import { ViewState } from '../types';
+import { Link } from 'react-router-dom';
 
-interface FooterProps {
-  setView: (v: ViewState) => void;
-}
-
-export const Footer: React.FC<FooterProps> = ({ setView }) => (
+export const Footer: React.FC = () => (
   <footer className="border-t border-gray-200 py-16 mt-auto">
     <div className="max-w-content-wide mx-auto px-6">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-12 mb-12">
@@ -16,18 +12,18 @@ export const Footer: React.FC<FooterProps> = ({ setView }) => (
           </p>
         </div>
         <div>
-          <h4 className="text-sm font-medium mb-4">Services</h4>
+          <h4 className="text-sm font-medium mb-4">Programs</h4>
           <ul className="space-y-2 text-sm text-gray-600">
-            <li><button onClick={() => setView(ViewState.SERVICES)} className="hover:text-black transition">Coaching Programs</button></li>
-            <li><button onClick={() => setView(ViewState.ABOUT)} className="hover:text-black transition">About</button></li>
-            <li><button onClick={() => setView(ViewState.REFERRAL)} className="hover:text-black transition">Referrals</button></li>
+            <li><Link to="/programs" className="hover:text-black transition">Coaching Programs</Link></li>
+            <li><Link to="/about" className="hover:text-black transition">About</Link></li>
+            <li><Link to="/referral" className="hover:text-black transition">Referrals</Link></li>
           </ul>
         </div>
         <div>
           <h4 className="text-sm font-medium mb-4">Resources</h4>
           <ul className="space-y-2 text-sm text-gray-600">
-            <li><button onClick={() => setView(ViewState.WRITINGS)} className="hover:text-black transition">Writings</button></li>
-            <li><button onClick={() => setView(ViewState.CONTACT)} className="hover:text-black transition">Contact</button></li>
+            <li><Link to="/writings" className="hover:text-black transition">Writings</Link></li>
+            <li><Link to="/contact" className="hover:text-black transition">Contact</Link></li>
           </ul>
         </div>
         <div>

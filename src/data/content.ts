@@ -3,59 +3,59 @@ import { BlogPost, SyllabusItem } from '../types';
 export const POSTS: BlogPost[] = [
   {
     id: '1',
-    title: 'The Art of Difficult Conversations',
-    excerpt: 'Why most leaders avoid conflict, and how to turn tension into a creative force for your team.',
-    date: 'Nov 02, 2023',
-    readTime: '6 min read'
+    title: 'Stop Carrying Death',
+    excerpt: 'You\'re successful on paper. But the version of you that shows up to board meetings? That\'s not you. That\'s the performance. Here\'s how to dismantle it—one degree at a time.',
+    date: 'Nov 02, 2024',
+    readTime: '7 min read'
   },
   {
     id: '2',
-    title: 'The Myth of "Motivation"',
-    excerpt: 'Why relying on willpower fails, and how to build systems that sustain high performance automatically.',
-    date: 'Oct 12, 2023',
+    title: 'The One Degree Shift',
+    excerpt: 'Transformation is a lie sold to people who are afraid of small moves. One degree is invisible. One degree is everything. Small moves. Different destination.',
+    date: 'Oct 18, 2024',
     readTime: '5 min read'
   },
   {
     id: '3',
-    title: 'Leading Through Uncertainty',
-    excerpt: 'How to maintain clarity and calm when the market landscape is shifting beneath your feet.',
-    date: 'Sep 28, 2023',
-    readTime: '4 min read'
+    title: 'Architecting Human Intelligence',
+    excerpt: 'AI is here. But intelligence without embodiment is just pattern-matching. Learn to engineer human depth in an era optimized for surface.',
+    date: 'Sep 29, 2024',
+    readTime: '6 min read'
   }
 ];
 
 export const TESTIMONIAL = {
-  quote: "OneDegree didn't just coach us; they architected a new way for our entire C-Suite to communicate. We moved faster in Q4 than we did in the previous three years combined.",
-  author: "Marcus T., CEO, FinTech Series B"
+  quote: "I came to OneDegree feeling like a hostage in my own success. Three months later, I fired my therapist, rebuilt my executive team, and started sleeping again. The shift wasn't dramatic—it was surgical.",
+  author: "Sarah K., Chief Product Officer, Series C"
 };
 
 export const SYLLABUS: SyllabusItem[] = [
   {
     week: "Week 01",
     title: "The Excavation",
-    subtitle: "Essence & Embodiment",
-    desc: "We strip away the 'Performance Persona'—the version of you built to please others. You will map your true 'Operating System' and identify where you are leaking power.",
-    action: "Fieldwork: Somatic Calibration"
+    subtitle: "Essence & Identity",
+    desc: "We dismantle the 'Performance Persona'—the version of you engineered to succeed at the cost of being alive. You will map the architecture of your true self and locate where power is leaking.",
+    action: "Daily Practice: Somatic Calibration"
   },
   {
     week: "Week 02",
     title: "The Blueprint",
     subtitle: "Radical Hope & Desire",
-    desc: "Desire is not a distraction; it is data. We treat your vision as an architectural blueprint. You will define the '24-Month Horizon'—a life without compromise.",
-    action: "Fieldwork: The Permission Slip"
+    desc: "Your desire is not noise—it's your operating system revealing what it was built for. We architect a 24-month vision that doesn't negotiate with fear.",
+    action: "Daily Practice: Permission to Want"
   },
   {
     week: "Week 03",
     title: "The Transmission",
-    subtitle: "Voice & Truth-Speaking",
-    desc: "Leadership is the ability to speak reality into existence. We metabolize the words stuck in your throat so they stop poisoning your potential.",
-    action: "Fieldwork: The 10% Honesty Upgrade"
+    subtitle: "Voice & Courage",
+    desc: "The truth you're not saying is eating you from the inside. We facilitate the metabolization of unspoken words so they stop poisoning your presence.",
+    action: "Daily Practice: 10% More Honest"
   },
   {
     week: "Week 04",
-    title: "The Shift",
-    subtitle: "Action & Integration",
-    desc: "Insight is useless without instinct. We identify the single 'One Degree' move that makes sliding back into your old self impossible.",
-    action: "Fieldwork: The Irreversible Action"
+    title: "The One Degree Shift",
+    subtitle: "Integration & Irreversible Action",
+    desc: "Insight without instinct is intellectual masturbation. We engineer a single move—one degree—that makes returning to your old self structurally impossible.",
+    action: "Final Practice: The Point of No Return"
   }
 ];
