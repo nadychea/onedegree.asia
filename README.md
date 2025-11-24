@@ -1,20 +1,39 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# OneDegree.asia
 
-# Run and deploy your AI Studio app
+Premier coaching and leadership development for individuals and organizations.
 
-This contains everything you need to run your app locally.
+## About
 
-View your app in AI Studio: https://ai.studio/apps/drive/16olqIz28VzGJcGGdSPzMn0bmGjQUlDDr
+OneDegree.asia facilitates the "one degree shift" — small, precise moves that compound into transformative outcomes. We serve leaders ready to dismantle the performance persona and architect authentic, strategic presence.
 
-## Run Locally
+## Tech Stack
 
-**Prerequisites:**  Node.js
+- **React** + **TypeScript** + **Vite**
+- **Tailwind CSS v4**
+- **React Router**
 
+## Development
+
+**Prerequisites:** Node.js
 
 1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+   ```bash
+   npm install
+   ```
+
+2. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+3. Open [http://localhost:5173](http://localhost:5173)
+
+## Build
+
+```bash
+npm run build
+```
+
+## License
+
+© 2025 OneDegree.asia. All rights reserved.
