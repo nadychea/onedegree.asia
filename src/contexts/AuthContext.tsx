@@ -6,12 +6,13 @@ import {
   getAuthToken,
   logout,
   handleOAuthCallback,
-  getKoompiAuthUrl
+  getKoompiAuthUrl,
+  clearOAuthState
 } from '../services/koompiOAuth';
 
 interface AuthContextType extends AuthState {
   login: () => void;
-  handleAuthCallback: (code: string) => Promise<void>;
+  handleAuthCallback: (code: string, state?: string) => Promise<void>;
   logoutUser: () => void;
   clearError: () => void;
 }
@@ -117,13 +118,15 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     // Check for OAuth callback in URL
     const urlParams = new URLSearchParams(window.location.search);
     const code = urlParams.get('code');
+    const state = urlParams.get('state');
     const error = urlParams.get('error');
 
     if (code) {
-      handleAuthCallback(code);
+      handleAuthCallback(code, state || undefined);
       // Clean up URL
       window.history.replaceState({}, document.title, window.location.pathname);
     } else if (error) {
+      clearOAuthState();
       dispatch({
         type: 'AUTH_FAILURE',
         error: `Authentication failed: ${error}`,
@@ -135,11 +138,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     window.location.href = getKoompiAuthUrl();
   };
 
-  const handleAuthCallback = async (code: string) => {
+  const handleAuthCallback = async (code: string, state?: string) => {
     dispatch({ type: 'AUTH_START' });
 
     try {
-      const { user, token } = await handleOAuthCallback(code);
+      const { user, token } = await handleOAuthCallback(code, state);
 
       import('../services/koompiOAuth').then(({ storeAuthToken, storeUser }) => {
         storeAuthToken(token);

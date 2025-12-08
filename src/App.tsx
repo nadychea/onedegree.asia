@@ -11,6 +11,8 @@ import { LifetimeDeal } from './pages/LifetimeDeal';
 import { Referral } from './pages/Referral';
 import { Writings } from './pages/Writings';
 import { Contact } from './pages/Contact';
+import { ProgramContent } from './pages/ProgramContent';
+import { PaymentSuccess } from './pages/PaymentSuccess';
 import { AuthCallback } from './components/AuthCallback';
 import { TelegramUser } from './types';
 
@@ -36,11 +38,13 @@ function AppContent() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/programs" element={<Programs />} />
+          <Route path="/programs/content" element={<ProgramContent />} />
           <Route path="/about" element={<About />} />
           <Route path="/lifetime-deal" element={<LifetimeDeal />} />
           <Route path="/referral" element={<Referral />} />
           <Route path="/writings" element={<Writings />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/payment/success" element={<PaymentSuccess />} />
           <Route path="/auth/callback" element={<AuthCallback />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

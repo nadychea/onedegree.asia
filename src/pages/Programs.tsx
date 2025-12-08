@@ -77,7 +77,7 @@ export const Programs: React.FC = () => (
             </div>
 
             <Link
-              to="/contact"
+              to="/lifetime-deal"
               className="btn-primary text-white px-8 py-4 inline-block"
             >
               Apply for Next Cohort

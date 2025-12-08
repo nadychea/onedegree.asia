@@ -6,6 +6,24 @@
   --color-bg: #ffffff;
   --color-text: #0f172a;
   --color-accent: #000000;
+
+  --color-slate-850: #1e293b;
+  
+  --color-gold-500: #d4af37;
+  --color-gold-600: #c5a028;
+  --color-gold-50: #fffbeb; /* Using amber-50 value */
+
+  --text-huge: 6rem;
+  --text-huge--line-height: 0.9;
+  --text-huge--letter-spacing: -0.025em;
+
+  --text-massive: 8rem;
+  --text-massive--line-height: 0.85;
+  --text-massive--letter-spacing: -0.03em;
+
+  --text-colossal: 12rem;
+  --text-colossal--line-height: 0.8;
+  --text-colossal--letter-spacing: -0.04em;
 }
 
 @layer base {

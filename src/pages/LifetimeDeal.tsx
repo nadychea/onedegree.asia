@@ -1,7 +1,39 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { SYLLABUS } from '../data/content';
+import { useAuth } from '../contexts/AuthContext';
+import api from '../services/api';
 
-export const LifetimeDeal: React.FC = () => (
+export const LifetimeDeal: React.FC = () => {
+  const { isAuthenticated, user, login } = useAuth();
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+
+  const handleJoin = async () => {
+    if (!isAuthenticated) {
+      login();
+      return;
+    }
+
+    if (user?.isEnrolled) {
+      navigate('/programs');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const response = await api.post('/payment/create-intent');
+      const { paymentUrl } = response.data;
+      window.location.href = paymentUrl;
+    } catch (error) {
+      console.error('Payment creation failed:', error);
+      alert('Failed to initiate payment. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
   <section className="pt-24 sm:pt-32 animate-fade-in bg-slate-50 min-h-screen pb-24">
     {/* Hero Section */}
     <div className="max-w-4xl mx-auto px-6 text-center mb-16">
@@ -89,12 +121,19 @@ export const LifetimeDeal: React.FC = () => (
              <span className="text-slate-500 font-medium">one-time</span>
           </div>
 
-          <button className="w-full sm:w-auto px-12 py-4 bg-gold-500 hover:bg-gold-600 text-white font-bold uppercase tracking-widest rounded-sm shadow-lg transition-all transform hover:-translate-y-1">
-            Join the Accelerator
+          <button 
+            onClick={handleJoin}
+            disabled={loading}
+            className="w-full sm:w-auto px-12 py-4 bg-gold-500 hover:bg-gold-600 text-white font-bold uppercase tracking-widest rounded-sm shadow-lg transition-all transform hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {loading ? 'Processing...' : 
+             !isAuthenticated ? 'Login to Join' :
+             user?.isEnrolled ? 'Access Materials' : 
+             'Join the Accelerator'}
           </button>
           
           <p className="mt-6 text-xs text-slate-500">
-            *Secure payment via Stripe. Instant access to Telegram group upon enrollment.
+            *Secure payment via Baray (KHQR, Cards). Instant access to Telegram group upon enrollment.
           </p>
         </div>
       </div>
@@ -138,4 +177,5 @@ export const LifetimeDeal: React.FC = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
